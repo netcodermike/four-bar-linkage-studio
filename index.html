@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Drag a crank through a four-bar linkage and inspect both assembly modes and unreachable positions.">
+  <title>Four-Bar Linkage Studio</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<main class="nightly-lab">
+  <div class="intro"><div><h1>Four-Bar Linkage Studio</h1><p>Drag a crank through a four-bar linkage and inspect both assembly modes and unreachable positions.</p></div>
+    <a href="https://github.com/netcodermike/four-bar-linkage-studio">Project source ↗</a>
+  </div>
+  <div class="workspace">
+    <section class="panel" aria-labelledby="graph-title">
+      <h2 id="graph-title">Four-bar linkage and crank path</h2>
+      <ul class="legend" aria-label="Chart legend"><li class="violet">Crank</li><li class="cyan">Coupler</li><li class="amber">Rocker</li><li class="quiet">Crank path and ground</li></ul>
+      <svg id="plot" viewBox="0 0 680 348" role="img" aria-label="Four-bar linkage and crank path" aria-describedby="reading"></svg>
+      <dl id="stats"></dl>
+      <p id="reading"></p>
+    </section>
+    <section class="panel" aria-labelledby="settings-title">
+      <h2 id="settings-title">Experiment settings</h2>
+      <form id="experiment-options"><label for="angle">Crank angle <output for="angle" id="angle-value"></output><input id="angle" type="range" min="0" max="359" step="1" value="42"></label><label for="assembly">Assembly mode<select id="assembly"><option value="1">First intersection</option><option value="-1">Second intersection</option></select></label><label for="ground">Ground span <output for="ground" id="ground-value"></output><input id="ground" type="range" min="2" max="8" step="0.1" value="5.6"></label><label for="crank">Crank length <output for="crank" id="crank-value"></output><input id="crank" type="range" min="0.8" max="4" step="0.1" value="2"></label><label for="coupler">Coupler length <output for="coupler" id="coupler-value"></output><input id="coupler" type="range" min="1.1" max="7" step="0.1" value="4.6"></label><label for="rocker">Rocker length <output for="rocker" id="rocker-value"></output><input id="rocker" type="range" min="0.9" max="5" step="0.1" value="3.2"></label></form>
+      <details class="details"><summary>Model and assumptions</summary>
+        <p>The moving joint lies at the intersection of two circles centered at the crank tip and fixed rocker pivot. An assembly mode selects one of these intersections. One intersection means a toggle. A position with no intersection cannot close.</p><p><a href="https://ingmec.ual.es/tmm/L02_05_example1.html">Model reference ↗</a></p>
+      </details>
+    </section>
+  </div>
+</main>
+</body>
+</html>
