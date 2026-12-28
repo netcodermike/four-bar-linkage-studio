@@ -16,3 +16,9 @@ Enable **Show rocker joint path** to trace the selected assembly through a crank
 
 From this directory, start the static server with `python -m http.server 8000` and open [localhost:8000](http://localhost:8000/).
 Run `node --test` with Node.js 22 or later to check the numerical model.
+
+## Explore Rocker angle (°)
+
+Gaps mark configurations with no unique assembly. Switch branches to compare motions. Choose a row below the workspace to apply its setting to the main diagram. The chart samples Crank angle (°) while holding other settings fixed. The current value appears above the bars even between sampled rows. A dash indicates an unavailable result.
+
+![Interactive parameter study](docs/study.webp)
